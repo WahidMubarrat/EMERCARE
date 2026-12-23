@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../services/api';
+import PasswordInput from './PasswordInput';
 import '../styles/SignIn.css';
 
 export default function SignIn({ isOpen, onClose }) {
@@ -72,9 +73,11 @@ export default function SignIn({ isOpen, onClose }) {
 
           <div className="form-group">
             <label htmlFor="password">Password *</label>
-            <input
-              type="password" id="password" name="password"
-              value={formData.password} onChange={handleChange}
+            <PasswordInput
+              id="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
               placeholder="Enter your password"
               className={errors.password ? 'error' : ''}
               disabled={isLoading}

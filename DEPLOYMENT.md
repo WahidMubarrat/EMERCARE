@@ -38,6 +38,7 @@ Before deploying, gather the following:
    CLOUDINARY_API_KEY=your_api_key
    CLOUDINARY_API_SECRET=your_api_secret
    FRONTEND_URL=https://your-frontend.vercel.app
+   FRONTEND_SERVICE_URL=https://your-service-portal.vercel.app
    ```
 6. Click "Create Web Service"
 7. Wait for deployment to complete
@@ -47,14 +48,21 @@ Before deploying, gather the following:
 
 The backend includes a health check endpoint at `/health` which Render will use automatically.
 
-## Frontend Deployment (Vercel)
+## Frontend Deployments (Vercel)
 
-### Step 1: Deploy to Vercel
+EmerCare is split into two independent frontends:
+1. **General Portal** (`frontend`): For public browsing, hospital/donor/ambulance search, and donor registration/account.
+2. **Service Portal** (`frontend-service`): For hospitals and ambulance services to register and manage their accounts.
+
+---
+
+### Step 1: Deploy General Portal (Vercel Project 1)
 
 1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
 2. Click "Add New..." → "Project"
 3. Import your GitHub repository
 4. Configure the project:
+   - **Project Name**: `emercare-general` (or existing name)
    - **Framework Preset**: Vite
    - **Root Directory**: `frontend`
    - **Build Command**: `npm run build` (auto-detected)
@@ -63,19 +71,37 @@ The backend includes a health check endpoint at `/health` which Render will use 
    ```
    VITE_API_URL=https://your-backend.onrender.com
    ```
-   (Use the Render backend URL from Step 2)
 6. Click "Deploy"
-7. Wait for deployment to complete
-8. Copy the deployment URL (e.g., `https://emercare.vercel.app`)
+7. Copy the deployment URL (e.g., `https://emercare.vercel.app`)
 
-### Step 2: Update Backend CORS
+---
 
-After getting your Vercel frontend URL, update the backend environment variable in Render:
+### Step 2: Deploy Service Portal (Vercel Project 2)
+
+1. In [Vercel Dashboard](https://vercel.com/dashboard), click "Add New..." → "Project" again
+2. Import the **same** GitHub repository
+3. Configure the project:
+   - **Project Name**: `emercare-service`
+   - **Framework Preset**: Vite
+   - **Root Directory**: `frontend-service`
+   - **Build Command**: `npm run build` (auto-detected)
+   - **Output Directory**: `dist` (auto-detected)
+4. Add Environment Variable:
+   ```
+   VITE_API_URL=https://your-backend.onrender.com
+   ```
+5. Click "Deploy"
+6. Copy the deployment URL (e.g., `https://emercare-service.vercel.app`)
+
+---
+
+### Step 3: Update Backend CORS on Render
+
+After getting both Vercel URLs:
 1. Go to Render dashboard → Your backend service → Environment
-2. Update `FRONTEND_URL` with your Vercel URL
-3. Redeploy the backend service
-
-Alternatively, you can update the CORS configuration in `backend/src/index.js` to include your specific Vercel URL.
+2. Set `FRONTEND_URL` to your General Portal URL
+3. Set `FRONTEND_SERVICE_URL` to your Service Portal URL
+4. Save and redeploy the backend service.
 
 ## Post-Deployment Checklist
 

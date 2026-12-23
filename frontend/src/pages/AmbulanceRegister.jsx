@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import AddressInput from '../components/AddressInput';
+import PasswordInput from '../components/PasswordInput';
 import { registerAmbulance } from '../services/api';
 import { validatePassword } from '../utils/passwordValidation';
 import '../styles/AmbulanceRegister.css';
@@ -280,8 +281,7 @@ export default function AmbulanceRegister() {
 
           <div className="form-group">
             <label htmlFor="password">Password *</label>
-            <input
-              type="password"
+            <PasswordInput
               id="password"
               name="password"
               value={formData.password}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PasswordInput from './PasswordInput';
 import { validatePassword } from '../utils/passwordValidation';
 import '../styles/PasswordChange.css';
 
@@ -103,8 +104,7 @@ export default function PasswordChange({ isOpen, onClose, onPasswordChange, user
 
           <div className="form-group">
             <label htmlFor="currentPassword">Current Password *</label>
-            <input
-              type="password"
+            <PasswordInput
               id="currentPassword"
               name="currentPassword"
               value={formData.currentPassword}
@@ -120,8 +120,7 @@ export default function PasswordChange({ isOpen, onClose, onPasswordChange, user
 
           <div className="form-group">
             <label htmlFor="newPassword">New Password *</label>
-            <input
-              type="password"
+            <PasswordInput
               id="newPassword"
               name="newPassword"
               value={formData.newPassword}
@@ -137,8 +136,7 @@ export default function PasswordChange({ isOpen, onClose, onPasswordChange, user
 
           <div className="form-group">
             <label htmlFor="confirmPassword">Confirm New Password *</label>
-            <input
-              type="password"
+            <PasswordInput
               id="confirmPassword"
               name="confirmPassword"
               value={formData.confirmPassword}
